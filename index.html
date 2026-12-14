@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ja" data-site="Betta Drift">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#031c1c">
+<title>Betta Drift ｜ ベタの水槽</title>
+<meta name="description" content="5匹のベタと4つの画風を楽しめる小さな3D水槽。タップすると、ベタがこちらを向いてヒレを広げます。">
+<meta property="og:title" content="Betta Drift">
+<link rel="canonical" href="https://kirimoriaisupport-gif.github.io/betta-drift/">
+<meta property="og:url" content="https://kirimoriaisupport-gif.github.io/betta-drift/">
+<meta name="twitter:image" content="https://kirimoriaisupport-gif.github.io/betta-drift/assets/card.jpg">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kirimoriaisupport-gif.github.io/betta-drift/assets/card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Betta Drift · Shirotae, a white halfmoon betta">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:description" content="指先でベタと遊べる、小さな水槽。 A pocket aquarium with five bettas and four art styles.">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="apple-touch-icon" href="assets/touch.png">
+<link rel="stylesheet" href="style.css">
+<script defer src="assets/tank.js"></script>
+</head>
+<body>
+<canvas id="water" aria-label="ベタの水槽。ポインタを近づけるかクリックするとフレアリングします"></canvas>
+<div id="loading" role="status">Betta Drift</div>
+<header class="ui">
+ <div class="wordmark"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 40" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7">
+ <path d="M44 18Q37 11 24 16Q20 8 13 3Q-3 15 8 33Q16 31 24 21Q37 26 44 18Z"/>
+ <path d="M25 12Q29 6 38 9L35 12M29 24Q24 32 15 36Q28 38 36 26M39 23L36 30M6 15Q13 14 21 18M7 25Q15 20 21 20M11 8L17 13M11 29L16 25"/>
+ <circle cx="39" cy="17.8" r="1.15" fill="currentColor" stroke="none"/>
+</svg><span>Betta <em>Drift</em></span></div>
+ <div class="tools">
+ <button id="language" aria-label="Switch to English" data-tip="English">EN</button>
+ <button id="share" aria-label="この水槽を共有" data-tip="この水槽を共有"><svg viewBox="0 0 24 24"><path d="M12 15V2m-4 4 4-4 4 4M7 10H4v11h16V10h-3"/></svg></button>
+ <button id="hide" data-tip="鑑賞モード  H" aria-label="操作を隠す"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M9.6 5.6q1.1-.3 2.4-.3C18 5.3 22 12 22 12s-1.1 2-3.1 3.8M6.2 7.1C3.5 9.1 2 12 2 12s4 6.7 10 6.7q3.1 0 5.5-1.7M9.5 9.5a3.54 3.54 0 0 0 5 5"/></svg></button>
+ <button id="full" data-tip="全画面  F" aria-label="全画面"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button>
+ </div>
+</header>
+<div class="bottom ui">
+ <div id="hint"><svg viewBox="0 0 24 24"><path d="M4 3l6 17 2.4-7.6L20 10ZM13 13l6 6"/></svg>ベタにカーソルを近づけてみてください</div>
+ <div id="palette" role="group" aria-label="ベタの種類" hidden></div>
+ <div id="designs" role="group" aria-label="デザイン" hidden><div class="groupName">デザイン</div></div>
+ <nav aria-label="水槽の操作">
+ <button id="color" aria-label="ベタを選ぶ（白妙）" aria-expanded="false" aria-controls="palette"><i class="pearl"></i><span>白妙</span><svg viewBox="0 0 24 24"><path d="m6 15 6-6 6 6"/></svg></button>
+ <b></b>
+ <button id="design" aria-label="デザインを選ぶ（リアル）" aria-expanded="false" aria-controls="designs"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 22 7.5 12 13 2 7.5Z M2 12l10 5.5L22 12 M2 16.5 12 22l10-5.5"/></svg><span>リアル</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+ <b></b>
+ <button id="flare" aria-label="フレアリング" data-tip="正面を向いて威嚇する  R"><svg viewBox="0 0 28 26"><path d="M13 21C3 18-1 12 4 8Q4 4 9 5Q13 1 17 5Q23 3 24 9Q29 15 15 21ZM14 21Q7 12 9 5M14 21Q12 14 14 7M14 21Q21 13 20 7M14 21Q21 17 24 9M14 21Q6 16 4 8M10 23h8"/></svg><span>フレアリング</span></button>
+ <b></b>
+ <button id="light" aria-label="夜に切り替え" data-tip="夜に切り替え  L"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 1.6v2.1M12 20.3v2.1M1.6 12h2.1M20.3 12h2.1M4.6 4.6l1.5 1.5m11.8 11.8 1.5 1.5M4.6 19.4l1.5-1.5M17.9 6.1l1.5-1.5"/></svg></button>
+ <button id="pause" aria-label="一時停止" data-tip="一時停止  Space"><svg viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="2.6"/></svg></button>
+ <button id="camera" aria-label="撮影メニュー" data-tip="撮影" aria-expanded="false" aria-controls="shoot"><svg viewBox="0 0 24 24"><path d="M3.8 6.9H7l1.8-2.6h6.4L17 7h3.2q2 0 2 2v9q0 2-2 2H3.8q-2 0-2-2V9q0-2.1 2-2.1Z"/><circle cx="12" cy="13" r="4.1"/></svg></button>
+ </nav>
+ <div id="shoot" hidden>
+ <button id="photo"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="2"/><path d="m4 18 5-4 3 2 4-5 5 5"/></svg>写真を保存</button>
+ <div id="videoOptions">
+  <fieldset id="quality">
+   <legend>録画設定</legend>
+   <label><input type="radio" name="quality" value="share" checked><span>SNS向け</span></label>
+   <label><input type="radio" name="quality" value="compact"><span>軽量</span></label>
+   <label><input type="radio" name="quality" value="original"><span>高画質</span></label>
+  </fieldset>
+  <div id="estimate" aria-live="polite"></div>
+  <button id="video"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4Z"/></svg>録画を開始</button>
+ </div>
+ </div>
+</div>
+<button id="stop" hidden><i></i><span>0:00</span>録画停止</button>
+<div id="notice" role="status"></div>
+<dialog id="export"><p></p><div></div><button id="send"></button><a id="download" download></a><button id="done"></button></dialog>
+<noscript>JavaScript を有効にしてください。 Please enable JavaScript.</noscript>
+</body>
+</html>
