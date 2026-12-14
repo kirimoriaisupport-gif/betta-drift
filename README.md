@@ -16,7 +16,7 @@
 | --- | --- |
 | ベタを呼ぶ | 指で水槽をなぞるか、ポインタを近づけます。タップやクリックでフレアリングします。 |
 | じっくり眺める | 目のボタンで操作を隠し、水槽をタップして戻します。太陽と月のボタンで昼夜を切り替えます。 |
-| お気に入りを残す | カメラで操作パネルの映らない写真や最長3分の無音動画を撮れます。撮影データは端末内で処理されます。 |
+| お気に入りを残す | カメラで操作パネルの映らない写真や最長3分の無音動画を撮れます。左上に小さなロゴが入ります。撮影データは端末内で処理されます。 |
 | 同じ子を誰かに見せる | 上の共有ボタンから、選んだベタと画風を再現するリンクを送れます。 |
 
 スマホでもPCでも、WebGL 2 対応のブラウザで楽しめます。録画中は画面の向きを変えず、タブを開いたままにしてください。録画・保存・共有の対応状況はブラウザによって異なります。
@@ -31,7 +31,7 @@ Choose one of three halfmoons or two wild species. Try switching styles while th
 | --- | --- |
 | Get the fish’s attention | Drag a finger across the water or move your pointer closer. Tap or click to trigger a flare. |
 | Watch quietly | Use the eye button to hide the controls. Tap the water to bring them back. The sun and moon switch between day and night. |
-| Capture a moment | Use the camera to save a photo or up to three minutes of silent video without the controls. Captures are processed on your device. |
+| Capture a moment | Use the camera to save a photo or up to three minutes of silent video without the controls. A small Betta Drift logo appears in the upper left. Captures are processed on your device. |
 | Share a favorite | The share button at the top creates a link that opens the same fish and art style. |
 
 Use a WebGL 2 browser on a phone or computer. Keep the tab open and the device in the same orientation while recording. Recording, saving and sharing options vary by browser.
